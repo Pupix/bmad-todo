@@ -1,0 +1,322 @@
+# Sprint Status Tracking - aine
+# =============================
+# generated: 2026-04-07T14:27:20.270Z
+# last_updated: 2026-04-22T09:00:00.000Z
+# project: aine
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: /Users/robert/dev/aine/_bmad-output/implementation-artifacts
+#
+# STATUS DEFINITIONS:
+# ===================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Story Status:
+#   - backlog: Story only exists in epic file (no dedicated story file)
+#   - ready-for-dev: Story file created in stories folder (ready for development)
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review
+#   - done: Story completed and merged
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epics transition to 'in-progress' when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review workflow
+
+generated: 2026-04-07T14:27:20.270Z
+last_updated: 2026-04-22T09:00:00.000Z
+project: aine
+project_key: NOKEY
+tracking_system: file-system
+story_location: /Users/robert/dev/aine/_bmad-output/implementation-artifacts
+
+development_status:
+  # ============================================================================
+  # EPIC 1: Project Setup & Infrastructure
+  # Goal: Initialize the full-stack Todo application with development tooling,
+  #       database configuration, and API layer ready for feature development
+  # ============================================================================
+
+  epic-1:
+    status: done
+    title: Project Setup & Infrastructure
+    description: Initialize Next.js, Prisma, SQLite, and API layer
+    stories: 5
+    duration: Foundation sprint
+    completed_at: 2026-04-21T14:00:00.000Z
+
+  1-1-initialize-nextjs-project-with-starter-template:
+    status: done
+    title: Initialize Next.js Project with Starter Template
+    epic: 1
+    order: 1
+    description: Setup Next.js with TypeScript, Tailwind CSS, ESLint
+    story_file: STORY-1-1-NEXTJS-SETUP.md
+    completed_at: 2026-04-07T14:33:00.000Z
+
+  1-2-set-up-prisma-orm-and-sqlite-database:
+    status: done
+    title: Set Up Prisma ORM and SQLite Database
+    epic: 1
+    order: 2
+    description: Install and configure Prisma with SQLite
+    story_file: STORY-1-2-PRISMA-SETUP.md
+    dependencies: ['1-1-initialize-nextjs-project-with-starter-template']
+    completed_at: 2026-04-07T14:42:00.000Z
+
+  1-3-create-prisma-schema-for-todos:
+    status: done
+    title: Create Prisma Schema for Todos
+    epic: 1
+    order: 3
+    description: Define todos table schema with all required fields
+    story_file: STORY-1-3-DATABASE-SCHEMA.md
+    dependencies: ['1-2-set-up-prisma-orm-and-sqlite-database']
+    completed_at: 2026-04-07T14:45:00.000Z
+
+  1-4-run-initial-prisma-migration:
+    status: done
+    title: Run Initial Prisma Migration
+    epic: 1
+    order: 4
+    description: Execute Prisma migration to create todos table in SQLite
+    story_file: STORY-1-4-PRISMA-MIGRATION.md
+    dependencies: ['1-3-create-prisma-schema-for-todos']
+    completed_at: 2026-04-07T14:50:05.090Z
+
+  1-5-ci-cd-pipeline:
+    status: done
+    title: GitHub Actions CI/CD Pipeline
+    epic: 1
+    order: 5
+    description: CI pipeline with lint, test, build, E2E jobs
+    story_file: STORY-1-5-CI-PIPELINE.md
+    completed_at: 2026-04-21T14:00:00.000Z
+
+  epic-1-retrospective:
+    status: done
+    title: Epic 1 Retrospective
+    epic: 1
+    description: Foundation sprint completed — Next.js, Prisma, SQLite, CI/CD all configured
+
+  # ============================================================================
+  # EPIC 2: Core Todo CRUD Operations
+  # Goal: Implement REST API endpoints for creating, reading, updating,
+  #       and deleting todos
+  # ============================================================================
+
+  epic-2:
+    status: done
+    title: Core Todo CRUD Operations
+    description: REST API endpoints for CRUD operations
+    stories: 4
+    duration: Main feature sprint
+    dependencies: ['epic-1']
+    completed_at: 2026-04-07T15:10:32.639Z
+
+  2-1-create-api-endpoint-for-creating-todos:
+    status: done
+    title: Create API Endpoint for Creating Todos
+    epic: 2
+    order: 1
+    description: POST /api/todos endpoint to create new todo items
+    story_file: STORY-2-1-POST-ENDPOINT.md
+    dependencies: ['epic-1']
+    completed_at: 2026-04-07T14:58:00.000Z
+
+  2-2-create-api-endpoint-for-listing-todos:
+    status: done
+    title: Create API Endpoint for Listing Todos
+    epic: 2
+    order: 2
+    description: GET /api/todos endpoint to retrieve all todos
+    story_file: STORY-2-2-GET-ENDPOINT.md
+    dependencies: ['epic-1']
+    completed_at: 2026-04-07T15:00:00.000Z
+
+  2-3-create-api-endpoint-for-updating-todo-completion-status:
+    status: done
+    title: Create API Endpoint for Updating Todo Completion Status
+    epic: 2
+    order: 3
+    description: PUT /api/todos/[id] endpoint to update todo status
+    story_file: STORY-2-3-PUT-ENDPOINT.md
+    dependencies: ['epic-1']
+    completed_at: 2026-04-07T15:07:00.000Z
+
+  2-4-create-api-endpoint-for-deleting-todos:
+    status: done
+    title: Create API Endpoint for Deleting Todos
+    epic: 2
+    order: 4
+    description: DELETE /api/todos/[id] endpoint to delete todos
+    story_file: STORY-2-4-DELETE-ENDPOINT.md
+    dependencies: ['epic-1']
+    completed_at: 2026-04-07T15:10:32.639Z
+
+  epic-2-retrospective:
+    status: done
+    title: Epic 2 Retrospective
+    epic: 2
+    description: All CRUD endpoints implemented with standardized {data, success} response format
+
+  # ============================================================================
+  # EPIC 3: UI Polish & Error Handling
+  # Goal: Build frontend UI components and implement comprehensive error
+  #       handling across the application
+  # ============================================================================
+
+  epic-3:
+    status: done
+    title: UI Polish & Error Handling
+    description: Frontend UI components and error handling
+    stories: 6
+    duration: Polish sprint
+    dependencies: ['epic-2']
+    completed_at: 2026-04-21T12:00:00.000Z
+
+  3-1-create-loading-state-component:
+    status: done
+    title: Create Loading State Component
+    epic: 3
+    order: 1
+    description: Loading spinner component for data fetching
+    story_file: STORY-3-1-LOADING-SPINNER.md
+    dependencies: ['epic-2']
+    completed_at: 2026-04-07T15:30:00.000Z
+
+  3-2-create-error-toast-notification-component:
+    status: done
+    title: Create Toast Notification Component
+    epic: 3
+    order: 2
+    description: Toast component for displaying error and success messages
+    story_file: STORY-3-2-ERROR-TOAST.md
+    dependencies: ['epic-2']
+    completed_at: 2026-04-07T15:45:00.000Z
+
+  3-3-create-empty-state-ui:
+    status: done
+    title: Create Empty State UI
+    epic: 3
+    order: 3
+    description: Empty state message when no todos exist
+    story_file: STORY-3-3-EMPTY-STATE.md
+    dependencies: ['epic-2']
+    completed_at: 2026-04-07T16:00:00.000Z
+
+  3-4-build-todo-list-component:
+    status: done
+    title: Build Todo List Component
+    epic: 3
+    order: 4
+    description: React component to display list of todos with Context integration
+    story_file: STORY-3-4-TODO-LIST.md
+    dependencies: ['epic-2']
+    completed_at: 2026-04-21T10:00:00.000Z
+
+  3-5-build-todo-item-component:
+    status: done
+    title: Build Todo Item Component
+    epic: 3
+    order: 5
+    description: React component for individual todo item with edit, toggle, delete
+    story_file: STORY-3-5-TODO-ITEM.md
+    dependencies: ['epic-2']
+    completed_at: 2026-04-21T10:30:00.000Z
+
+  3-6-build-todo-form-component:
+    status: done
+    title: Build Todo Form Component
+    epic: 3
+    order: 6
+    description: React component for creating new todos with validation
+    story_file: STORY-3-6-TODO-FORM.md
+    dependencies: ['epic-2']
+    completed_at: 2026-04-21T11:00:00.000Z
+
+  epic-3-retrospective:
+    status: done
+    title: Epic 3 Retrospective
+    epic: 3
+    description: All UI components built with React Context, optimistic updates, accessibility, dark mode
+
+  # ============================================================================
+  # EPIC 4: Testing & Quality Assurance
+  # Goal: Implement comprehensive test coverage and verify application quality
+  # ============================================================================
+
+  epic-4:
+    status: done
+    title: Testing & Quality Assurance
+    description: Test coverage and quality verification
+    stories: 4
+    duration: QA sprint
+    dependencies: ['epic-3']
+    completed_at: 2026-04-21T14:00:00.000Z
+
+  4-1-write-api-unit-tests:
+    status: done
+    title: Write API Unit Tests
+    epic: 4
+    order: 1
+    description: Unit tests for validation schemas and API client
+    story_file: STORY-4-1-API-TESTS.md
+    dependencies: ['epic-3']
+    completed_at: 2026-04-21T12:30:00.000Z
+
+  4-2-write-component-unit-tests:
+    status: done
+    title: Write Component Unit Tests
+    epic: 4
+    order: 2
+    description: Unit tests for all React components — 54 tests, 100% coverage
+    story_file: STORY-4-2-COMPONENT-TESTS.md
+    dependencies: ['epic-3']
+    completed_at: 2026-04-21T13:00:00.000Z
+
+  4-3-write-end-to-end-tests:
+    status: done
+    title: Write End-to-End Tests
+    epic: 4
+    order: 3
+    description: 7 Playwright E2E tests covering complete user workflows
+    story_file: STORY-4-3-E2E-TESTS.md
+    dependencies: ['epic-3']
+    completed_at: 2026-04-21T13:30:00.000Z
+
+  4-4-measure-and-report-test-coverage:
+    status: done
+    title: Measure and Report Test Coverage
+    epic: 4
+    order: 4
+    description: 99.23% statement coverage, all thresholds exceeded
+    story_file: STORY-4-4-COVERAGE-REPORT.md
+    dependencies: ['epic-3']
+    completed_at: 2026-04-21T14:00:00.000Z
+
+  epic-4-retrospective:
+    status: done
+    title: Epic 4 Retrospective
+    epic: 4
+    description: 90 unit tests + 7 E2E tests, 99.23% coverage, all QA reports generated
+
+# ============================================================================
+# SUMMARY STATISTICS
+# ============================================================================
+# Total Epics: 4
+# Total Stories: 19
+# Epics Completed: 4
+# Stories Completed: 19
+#
+# All stories have completion reports in implementation-artifacts/
+# QA reports: coverage, accessibility, security, performance
